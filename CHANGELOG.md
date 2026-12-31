@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3e12418] - 2026-12-31 11:56:00 IST
+
+- **Progression**: `fd82ee3` --> `3e12418`
+- **Old Commit Hash**: `fd82ee3`
+- **New Commit Hash**: `3e12418`
+- **Timestamp (IST)**: `2026-12-31 11:56:00 IST`
+- **Commit Message**: `feat(stormsafe): complete StormSafe app, weather APIs, notifications, offline pack and APK workflow`
+
+### Progression Summary
+Built the complete StormSafe Flutter Android application with dark navy blue, sky blue, and white Material 3 theming, splash screen, 3-slide onboarding, and simplified 4-tab navigation.
+Added Open-Meteo live weather & geocoding, NWS official weather alerts (zero fake live alerts), native Android location permission & local notifications channels, and the offline safety pack vault.
+Implemented Thunderstorm Awareness, Do's & Don'ts, Indoor/Outdoor/Travel/After-Storm Safety, Situation-Wise Guidance, Pre-Storm & Emergency Kit checklists, Settings with accessibility & Privacy Policy, and unit/widget tests.
+Added .github/workflows/build-apk.yml to automatically build and upload the release APK artifact on GitHub Actions.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__10-37-21.log (1,671 bytes) covers this active session.
+setup/keylogger/Windows/logs/2026-12-31__11-00-02.log exists and is currently empty (0 bytes).
+No keylogger logs were staged or committed.
+The commits contain only Source-Code/ and .github/workflows/build-apk.yml changes.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
