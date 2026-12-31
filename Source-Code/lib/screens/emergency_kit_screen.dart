@@ -109,9 +109,11 @@ class EmergencyKitScreen extends StatelessWidget {
           final percent = preparedness.kitReadinessPercent;
           final isComplete = total > 0 && completed == total;
 
-          return ListView(
+          return SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-            children: [
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
               // Navy-to-sky hero banner with progress bar
               Container(
                 padding: const EdgeInsets.all(20),
@@ -303,7 +305,8 @@ class EmergencyKitScreen extends StatelessWidget {
                   ),
                 ),
               ),
-            ],
+              ],
+            ),
           );
         },
       ),

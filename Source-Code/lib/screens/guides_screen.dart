@@ -44,161 +44,111 @@ class _GuidesScreenState extends State<GuidesScreen> {
           guide.dontList.any((item) => item.toLowerCase().contains(normalizedQuery));
     }).toList();
 
-    final content = ListView(
+    final content = SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
-      children: [
-        Card(
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: () => AppRoutes.openAwareness(context),
-            child: Container(
-              padding: const EdgeInsets.all(16),
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [AppColors.navyDeep, Color(0xFF0E4F88)],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: () => AppRoutes.openAwareness(context),
+              child: Container(
+                padding: const EdgeInsets.all(14),
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [AppColors.navyDeep, Color(0xFF0E4F88)],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(9),
+                      decoration: BoxDecoration(
+                        color: AppColors.skyBright.withValues(alpha: 0.22),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Icon(
+                        Icons.thunderstorm_rounded,
+                        color: AppColors.white,
+                        size: 22,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    const Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Storm Awareness Basics',
+                            style: TextStyle(
+                              color: AppColors.white,
+                              fontSize: 14.5,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          SizedBox(height: 1),
+                          Text(
+                            'Why lightning happens, risks & safety rules',
+                            style: TextStyle(
+                              color: AppColors.skySoft,
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(Icons.arrow_forward_rounded, color: AppColors.white, size: 19),
+                  ],
                 ),
               ),
-              child: Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(11),
-                    decoration: BoxDecoration(
-                      color: AppColors.skyBright.withValues(alpha: 0.22),
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: const Icon(Icons.thunderstorm_rounded, color: AppColors.white, size: 24),
-                  ),
-                  const SizedBox(width: 12),
-                  const Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Storm Awareness Basics',
-                          style: TextStyle(
-                            color: AppColors.white,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        SizedBox(height: 2),
-                        Text(
-                          'Why lightning happens, risks & safety rules',
-                          style: TextStyle(
-                            color: AppColors.skySoft,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const Icon(Icons.arrow_forward_rounded, color: AppColors.white, size: 20),
-                ],
-              ),
             ),
           ),
-        ),
-        const SizedBox(height: 12),
-        Card(
-          clipBehavior: Clip.antiAlias,
-          child: ListTile(
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-            leading: Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.primaryContainer,
-                borderRadius: BorderRadius.circular(14),
+          const SizedBox(height: 10),
+          // Compact 2x2 quick guide grid so Safety by Situation stays visible above the fold
+          GridView.count(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            crossAxisCount: 2,
+            crossAxisSpacing: 8,
+            mainAxisSpacing: 8,
+            mainAxisExtent: 64,
+            children: [
+              _QuickGuideTile(
+                icon: Icons.fact_check_rounded,
+                label: 'Do’s & Don’ts Guide',
+                onTap: () => AppRoutes.openDosAndDonts(context),
               ),
-              child: const Icon(Icons.fact_check_rounded, color: AppColors.skyPrimary),
-            ),
-            title: const Text(
-              'Do’s & Don’ts Guide',
-              style: TextStyle(fontWeight: FontWeight.w800),
-            ),
-            subtitle: const Text('Safe actions vs. dangerous hazards at a glance'),
-            trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: () => AppRoutes.openDosAndDonts(context),
-          ),
-        ),
-        const SizedBox(height: 10),
-        Card(
-          clipBehavior: Clip.antiAlias,
-          child: ListTile(
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-            leading: Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.primaryContainer,
-                borderRadius: BorderRadius.circular(14),
+              _QuickGuideTile(
+                icon: Icons.commute_rounded,
+                label: 'Travel Safety Guide',
+                onTap: () => AppRoutes.openTravelSafety(context),
               ),
-              child: const Icon(Icons.commute_rounded, color: AppColors.skyPrimary),
-            ),
-            title: const Text(
-              'Travel Safety Guide',
-              style: TextStyle(fontWeight: FontWeight.w800),
-            ),
-            subtitle: const Text('Car, bus, bicycle & walking storm precautions'),
-            trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: () => AppRoutes.openTravelSafety(context),
-          ),
-        ),
-        const SizedBox(height: 10),
-        Card(
-          clipBehavior: Clip.antiAlias,
-          child: ListTile(
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-            leading: Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.primaryContainer,
-                borderRadius: BorderRadius.circular(14),
+              _QuickGuideTile(
+                icon: Icons.notifications_active_rounded,
+                label: 'Weather Alerts & Levels',
+                onTap: () => AppRoutes.openWeatherAlerts(context),
               ),
-              child: const Icon(Icons.notifications_active_rounded, color: AppColors.skyPrimary),
-            ),
-            title: const Text(
-              'Weather Alerts & Levels',
-              style: TextStyle(fontWeight: FontWeight.w800),
-            ),
-            subtitle: const Text('Normal, Watch & Warning meanings (no fake live feed)'),
-            trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: () => AppRoutes.openWeatherAlerts(context),
-          ),
-        ),
-        const SizedBox(height: 10),
-        Card(
-          clipBehavior: Clip.antiAlias,
-          child: ListTile(
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-            leading: Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.primaryContainer,
-                borderRadius: BorderRadius.circular(14),
+              _QuickGuideTile(
+                icon: Icons.cloud_done_rounded,
+                label: 'After-Storm Safety Guide',
+                onTap: () => AppRoutes.openAfterStorm(context),
               ),
-              child: const Icon(Icons.cloud_done_rounded, color: AppColors.skyPrimary),
-            ),
-            title: const Text(
-              'After-Storm Safety Guide',
-              style: TextStyle(fontWeight: FontWeight.w800),
-            ),
-            subtitle: const Text('Power lines, wet gear, floods & unstable trees'),
-            trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: () => AppRoutes.openAfterStorm(context),
+            ],
           ),
-        ),
-        const SizedBox(height: 18),
-        const AppSectionHeader(title: 'Safety by Situation'),
-        const SizedBox(height: 8),
-        SituationGuidanceSection(
-          onOpenGuide: (guide) => AppRoutes.openGuideDetail(context, guide),
-        ),
-        const SizedBox(height: 20),
-        const AppSectionHeader(title: 'All Safety Guides'),
-        const SizedBox(height: 8),
-        TextField(
+          const SizedBox(height: 14),
+          const AppSectionHeader(title: 'Safety by Situation'),
+          const SizedBox(height: 6),
+          SituationGuidanceSection(
+            onOpenGuide: (guide) => AppRoutes.openGuideDetail(context, guide),
+          ),
+          const SizedBox(height: 18),
+          const AppSectionHeader(title: 'All Safety Guides'),
+          const SizedBox(height: 8),
+          TextField(
             controller: _searchController,
             onChanged: (value) => setState(() => _query = value),
             decoration: InputDecoration(
@@ -260,7 +210,8 @@ class _GuidesScreenState extends State<GuidesScreen> {
               ),
             ),
         ],
-      );
+      ),
+    );
 
     if (widget.embedded) return content;
 
@@ -269,6 +220,59 @@ class _GuidesScreenState extends State<GuidesScreen> {
         title: const Text('Safety Guides', style: TextStyle(fontWeight: FontWeight.w800)),
       ),
       body: content,
+    );
+  }
+}
+
+class _QuickGuideTile extends StatelessWidget {
+  const _QuickGuideTile({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          child: Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(7),
+                decoration: BoxDecoration(
+                  color: colors.primaryContainer,
+                  borderRadius: BorderRadius.circular(11),
+                ),
+                child: Icon(icon, color: AppColors.skyPrimary, size: 18),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  label,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: textTheme.labelMedium?.copyWith(
+                    color: colors.onSurface,
+                    fontWeight: FontWeight.w800,
+                    height: 1.2,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

@@ -36,19 +36,19 @@ class FlashBangTimerCard extends StatelessWidget {
     final riskBg = palette.containerFor(previewRisk);
 
     return Container(
-      padding: const EdgeInsets.all(22),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           colors: [AppColors.navyDeep, Color(0xFF0E4F88)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
             color: AppColors.navyDeep.withValues(alpha: 0.2),
-            blurRadius: 18,
-            offset: const Offset(0, 8),
+            blurRadius: 16,
+            offset: const Offset(0, 6),
           ),
         ],
       ),
@@ -57,12 +57,12 @@ class FlashBangTimerCard extends StatelessWidget {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(8),
+                padding: const EdgeInsets.all(7),
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(11),
                 ),
-                child: const Icon(Icons.thunderstorm_rounded, color: AppColors.skySoft, size: 20),
+                child: const Icon(Icons.thunderstorm_rounded, color: AppColors.skySoft, size: 18),
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -82,42 +82,32 @@ class FlashBangTimerCard extends StatelessWidget {
                 ),
             ],
           ),
-          const SizedBox(height: 8),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Text(
-              'Tap when you see lightning, then again when thunder reaches you.',
-              style: textTheme.bodySmall?.copyWith(
-                color: Colors.white.withValues(alpha: 0.78),
-              ),
-            ),
-          ),
-          const SizedBox(height: 22),
+          const SizedBox(height: 10),
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 16),
+            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 14),
             decoration: BoxDecoration(
               color: Colors.white.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(22),
+              borderRadius: BorderRadius.circular(18),
               border: Border.all(
                 color: isRunning
                     ? AppColors.skyBright.withValues(alpha: 0.65)
                     : Colors.white.withValues(alpha: 0.14),
               ),
             ),
-            child: Column(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
                   AppFormatters.formatSeconds(elapsedSeconds),
-                  style: textTheme.displaySmall?.copyWith(
+                  style: textTheme.headlineMedium?.copyWith(
                     color: AppColors.white,
                     fontWeight: FontWeight.w800,
                     fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
-                const SizedBox(height: 4),
                 Text(
-                  'Estimated distance: ${AppFormatters.formatDistance(previewDistanceKm, unit)}',
+                  'Est: ${AppFormatters.formatDistance(previewDistanceKm, unit)}',
                   style: textTheme.bodyMedium?.copyWith(
                     color: AppColors.skySoft,
                     fontWeight: FontWeight.w700,
@@ -126,7 +116,7 @@ class FlashBangTimerCard extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 12),
           if (!isRunning)
             SizedBox(
               width: double.infinity,
@@ -135,8 +125,9 @@ class FlashBangTimerCard extends StatelessWidget {
                 style: FilledButton.styleFrom(
                   backgroundColor: AppColors.skyBright,
                   foregroundColor: AppColors.navyDeep,
+                  padding: const EdgeInsets.symmetric(vertical: 12),
                 ),
-                icon: const Icon(Icons.flash_on_rounded),
+                icon: const Icon(Icons.flash_on_rounded, size: 19),
                 label: const Text('Saw Lightning — Start'),
               ),
             )
@@ -150,12 +141,13 @@ class FlashBangTimerCard extends StatelessWidget {
                     style: FilledButton.styleFrom(
                       backgroundColor: AppColors.white,
                       foregroundColor: AppColors.navyDeep,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
                     ),
-                    icon: const Icon(Icons.hearing_rounded),
+                    icon: const Icon(Icons.hearing_rounded, size: 19),
                     label: const Text('Heard Thunder — Save'),
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 4),
                 TextButton.icon(
                   onPressed: onCancel,
                   style: TextButton.styleFrom(

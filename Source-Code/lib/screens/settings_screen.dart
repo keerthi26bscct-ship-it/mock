@@ -103,9 +103,11 @@ class SettingsScreen extends StatelessWidget {
           final pendingKit =
               preparedness.kitTotalCount - preparedness.kitCompletedCount;
 
-          return ListView(
+          return SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 36),
-            children: [
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
               // 1. Notification Preferences
               _sectionLabel(context, 'Notification Preferences'),
               Card(
@@ -495,7 +497,8 @@ class SettingsScreen extends StatelessWidget {
                   ],
                 ),
               ),
-            ],
+              ],
+            ),
           );
         },
       ),

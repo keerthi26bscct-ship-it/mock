@@ -104,9 +104,11 @@ class HomeScreen extends StatelessWidget {
             ...contacts.presetHelplines,
           ];
 
-          return ListView(
+          return SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(16, 6, 16, 28),
-            children: [
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
               // 1. Welcome Message
               Padding(
                 padding: const EdgeInsets.only(left: 2, bottom: 14),
@@ -287,7 +289,8 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(height: 6),
                 ReadingListTile(reading: latest, unit: storm.distanceUnit),
               ],
-            ],
+              ],
+            ),
           );
         },
       ),

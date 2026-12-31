@@ -184,9 +184,11 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
                   : weather.alertsStatusNote ??
                       'Official NWS alerts are available for US locations when online. Check your local meteorological authority outside the US.';
 
-          return ListView(
+          return SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-            children: [
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
               // Transparent live/offline status banner
               Container(
                 padding: const EdgeInsets.all(18),
@@ -597,7 +599,8 @@ class _WeatherAlertsScreenState extends State<WeatherAlertsScreen> {
                   ),
                 );
               }),
-            ],
+              ],
+            ),
           );
         },
       ),

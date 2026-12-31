@@ -146,9 +146,11 @@ class _DosAndDontsScreenState extends State<DosAndDontsScreen> {
           ],
         ),
       ),
-      body: ListView(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-        children: [
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
           // Navy hero summary card
           Container(
             padding: const EdgeInsets.all(20),
@@ -303,7 +305,8 @@ class _DosAndDontsScreenState extends State<DosAndDontsScreen> {
               fontWeight: FontWeight.w700,
             ),
           ),
-        ],
+          ],
+        ),
       ),
     );
   }

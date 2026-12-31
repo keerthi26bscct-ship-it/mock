@@ -22,7 +22,7 @@ class EmptyStateView extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 20),
+      padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 16),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

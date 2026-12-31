@@ -182,9 +182,11 @@ class IndoorSafetyScreen extends StatelessWidget {
           ],
         ),
       ),
-      body: ListView(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-        children: [
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
           // Navy-to-Sky hero card
           Container(
             padding: const EdgeInsets.all(22),
@@ -462,7 +464,8 @@ class IndoorSafetyScreen extends StatelessWidget {
               ),
             ),
           ),
-        ],
+          ],
+        ),
       ),
     );
   }

@@ -63,9 +63,11 @@ class ChecklistScreen extends StatelessWidget {
                 ? palette.caution
                 : colors.secondary;
 
-        return ListView(
+        return SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-          children: [
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(18),
@@ -215,7 +217,8 @@ class ChecklistScreen extends StatelessWidget {
                   ),
                 ),
               ),
-          ],
+            ],
+          ),
         );
       },
     );

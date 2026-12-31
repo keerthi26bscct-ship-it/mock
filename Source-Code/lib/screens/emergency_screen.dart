@@ -104,17 +104,19 @@ class EmergencyScreen extends StatelessWidget {
           ],
         ),
       ),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: FloatingActionButton(
+        tooltip: 'Add contact',
         onPressed: () => _showContactDialog(context),
-        icon: const Icon(Icons.person_add_alt_1),
-        label: const Text('Add contact'),
+        child: const Icon(Icons.person_add_alt_1_rounded),
       ),
       body: ListenableBuilder(
         listenable: contacts,
         builder: (context, _) {
-          return ListView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 92),
-            children: [
+          return SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 108),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
               EmergencySosPanel(
                 onOpenBeacon: () => _openSosBeacon(context),
                 onOpenFirstAid: () => AppRoutes.openGuideDetail(context, firstAidGuide),
@@ -193,7 +195,8 @@ class EmergencyScreen extends StatelessWidget {
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
               ),
-            ],
+              ],
+            ),
           );
         },
       ),

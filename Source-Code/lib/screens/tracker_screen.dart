@@ -132,9 +132,11 @@ class _TrackerScreenState extends State<TrackerScreen> {
           final manualRisk = storm.classifyDelay(_manualDelaySeconds);
           final manualKm = storm.delayToKilometers(_manualDelaySeconds);
 
-          return ListView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
-            children: [
+          return SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(16, 6, 16, 28),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
               FlashBangTimerCard(
                 isRunning: storm.isStopwatchRunning,
                 elapsedSeconds: storm.elapsedSeconds,
@@ -147,16 +149,16 @@ class _TrackerScreenState extends State<TrackerScreen> {
                 onStopAndLog: _stopAndSave,
                 onCancel: storm.cancelFlashTimer,
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 12),
               Card(
                 child: Padding(
-                  padding: const EdgeInsets.all(18),
+                  padding: const EdgeInsets.all(14),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
                         children: [
-                          Icon(Icons.tune, color: colors.primary),
+                          Icon(Icons.tune, color: colors.primary, size: 20),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
@@ -171,7 +173,7 @@ class _TrackerScreenState extends State<TrackerScreen> {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 8),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -204,9 +206,10 @@ class _TrackerScreenState extends State<TrackerScreen> {
                           labelText: 'Optional note (e.g., West horizon, loud boom)',
                           counterText: '',
                           prefixIcon: Icon(Icons.edit_note),
+                          isDense: true,
                         ),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 10),
                       SizedBox(
                         width: double.infinity,
                         child: FilledButton.tonalIcon(
@@ -252,7 +255,8 @@ class _TrackerScreenState extends State<TrackerScreen> {
                     ),
                   ),
                 ),
-            ],
+              ],
+            ),
           );
         },
       ),

@@ -122,9 +122,11 @@ class AwarenessScreen extends StatelessWidget {
           ],
         ),
       ),
-      body: ListView(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-        children: [
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
           // Hero introduction card
           Container(
             padding: const EdgeInsets.all(22),
@@ -462,7 +464,8 @@ class AwarenessScreen extends StatelessWidget {
               height: 1.4,
             ),
           ),
-        ],
+          ],
+        ),
       ),
     );
   }
