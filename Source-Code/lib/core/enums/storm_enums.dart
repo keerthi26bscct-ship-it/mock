@@ -64,6 +64,8 @@ enum SafetyCategory {
   indoors('Indoors'),
   outdoors('Outdoors'),
   vehicle('Vehicle'),
+  school('At School'),
+  water('Near Water'),
   firstAid('First Aid'),
   myths('Myths');
 
@@ -74,8 +76,8 @@ enum SafetyCategory {
 
 enum ChecklistCategory {
   all('All'),
+  homePrep('Pre-Storm'),
   emergencyKit('Emergency Kit'),
-  homePrep('Home Prep'),
   duringStorm('During Storm'),
   afterStorm('After Storm');
 

@@ -30,12 +30,21 @@ class _TrackerScreenState extends State<TrackerScreen> {
   }
 
   Future<void> _logReading(double seconds) async {
-    final storm = StormScope.of(context).storm;
+    final scope = StormScope.of(context);
+    final storm = scope.storm;
     final reading = await storm.logReading(
       delaySeconds: seconds,
       note: _noteController.text,
     );
     _noteController.clear();
+    if (reading.delaySeconds <= 30) {
+      await scope.notifications.sendSafetyReminder(
+        id: 2005,
+        title: 'Thunderstorm Nearby — Seek Shelter',
+        body:
+            'Lightning measured at ${AppFormatters.formatDistance(reading.distanceKm, storm.distanceUnit)}. Stay indoors and wait 30 min after the last thunder.',
+      );
+    }
     if (!mounted) return;
     final message = reading.delaySeconds <= 30
         ? 'Logged ${AppFormatters.formatDistance(reading.distanceKm, storm.distanceUnit)} — 30:00 shelter timer reset!'
@@ -44,9 +53,18 @@ class _TrackerScreenState extends State<TrackerScreen> {
   }
 
   Future<void> _stopAndSave() async {
-    final storm = StormScope.of(context).storm;
+    final scope = StormScope.of(context);
+    final storm = scope.storm;
     final reading = await storm.markThunderHeard(note: _noteController.text);
     _noteController.clear();
+    if (reading != null && reading.delaySeconds <= 30) {
+      await scope.notifications.sendSafetyReminder(
+        id: 2005,
+        title: 'Thunderstorm Nearby — Seek Shelter',
+        body:
+            'Lightning measured at ${AppFormatters.formatDistance(reading.distanceKm, storm.distanceUnit)}. Stay indoors and wait 30 min after the last thunder.',
+      );
+    }
     if (!mounted || reading == null) return;
     final message = reading.delaySeconds <= 30
         ? 'Saved ${AppFormatters.formatDistance(reading.distanceKm, storm.distanceUnit)} — seek shelter & wait 30 min.'
@@ -75,7 +93,20 @@ class _TrackerScreenState extends State<TrackerScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Lightning Tracker', style: TextStyle(fontWeight: FontWeight.w800)),
+        title: const Row(
+          children: [
+            Icon(Icons.thunderstorm_rounded, size: 22),
+            SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                'Lightning Tracker',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontWeight: FontWeight.w800),
+              ),
+            ),
+          ],
+        ),
         actions: [
           ListenableBuilder(
             listenable: storm,

@@ -89,7 +89,20 @@ class EmergencyScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Emergency & SOS', style: TextStyle(fontWeight: FontWeight.w800)),
+        title: const Row(
+          children: [
+            Icon(Icons.shield_rounded, size: 22),
+            SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                'Emergency & SOS',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontWeight: FontWeight.w800),
+              ),
+            ),
+          ],
+        ),
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showContactDialog(context),
@@ -106,7 +119,32 @@ class EmergencyScreen extends StatelessWidget {
                 onOpenBeacon: () => _openSosBeacon(context),
                 onOpenFirstAid: () => AppRoutes.openGuideDetail(context, firstAidGuide),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: 14),
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: ListTile(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                  leading: Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.primaryContainer,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Icon(
+                      Icons.medical_services_rounded,
+                      color: Theme.of(context).colorScheme.secondary,
+                    ),
+                  ),
+                  title: const Text(
+                    'Emergency Kit Checklist',
+                    style: TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                  subtitle: const Text('Water, torch, batteries, first-aid, meds & power banks'),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => AppRoutes.openEmergencyKit(context),
+                ),
+              ),
+              const SizedBox(height: 18),
               AppSectionHeader(
                 title: 'Personal Emergency Contacts',
                 actionLabel: 'Add',

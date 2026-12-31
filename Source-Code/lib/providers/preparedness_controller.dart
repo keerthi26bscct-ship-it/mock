@@ -30,6 +30,22 @@ class PreparednessController extends ChangeNotifier {
   int get completedCount => _items.where((item) => item.isCompleted).length;
   int get totalCount => _items.length;
 
+  int get preStormCompletedCount => _items
+      .where((item) => item.category == ChecklistCategory.homePrep && item.isCompleted)
+      .length;
+  int get preStormTotalCount =>
+      _items.where((item) => item.category == ChecklistCategory.homePrep).length;
+  bool get isPreStormComplete =>
+      preStormTotalCount > 0 && preStormCompletedCount == preStormTotalCount;
+
+  List<ChecklistItem> get emergencyKitItems => List.unmodifiable(
+        _items.where((item) => item.category == ChecklistCategory.emergencyKit),
+      );
+  int get kitCompletedCount => emergencyKitItems.where((item) => item.isCompleted).length;
+  int get kitTotalCount => emergencyKitItems.length;
+  double get kitProgress => kitTotalCount == 0 ? 0.0 : kitCompletedCount / kitTotalCount;
+  int get kitReadinessPercent => (kitProgress * 100).round();
+
   double get readinessProgress => totalCount == 0 ? 0.0 : completedCount / totalCount;
 
   int get readinessPercent => (readinessProgress * 100).round();
@@ -84,6 +100,18 @@ class PreparednessController extends ChangeNotifier {
 
   Future<void> resetChecks() async {
     _items = _items.map((item) => item.copyWith(isCompleted: false)).toList();
+    notifyListeners();
+    await _persist();
+  }
+
+  Future<void> resetCategoryChecks(ChecklistCategory category) async {
+    _items = _items
+        .map(
+          (item) => item.category == category
+              ? item.copyWith(isCompleted: false)
+              : item,
+        )
+        .toList();
     notifyListeners();
     await _persist();
   }

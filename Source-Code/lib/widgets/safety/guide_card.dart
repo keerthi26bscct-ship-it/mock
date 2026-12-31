@@ -28,12 +28,12 @@ class GuideCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                padding: const EdgeInsets.all(12),
+                padding: const EdgeInsets.all(13),
                 decoration: BoxDecoration(
                   color: colors.primaryContainer,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(16),
                 ),
-                child: Icon(guide.icon, color: colors.onPrimaryContainer),
+                child: Icon(guide.icon, color: colors.secondary, size: 24),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -51,8 +51,8 @@ class GuideCard extends StatelessWidget {
                         const SizedBox(width: 8),
                         StatusBadge(
                           label: guide.priorityLabel,
-                          foregroundColor: colors.primary,
-                          backgroundColor: colors.primaryContainer.withValues(alpha: 0.65),
+                          foregroundColor: colors.secondary,
+                          backgroundColor: colors.primaryContainer,
                         ),
                       ],
                     ),

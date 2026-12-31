@@ -28,19 +28,15 @@ class EmergencyContactCard extends StatelessWidget {
         child: Row(
           children: [
             Container(
-              width: 44,
-              height: 44,
+              width: 46,
+              height: 46,
               decoration: BoxDecoration(
-                color: contact.isPreset
-                    ? colors.errorContainer
-                    : colors.primaryContainer,
-                borderRadius: BorderRadius.circular(12),
+                color: colors.primaryContainer,
+                borderRadius: BorderRadius.circular(15),
               ),
               child: Icon(
-                contact.isPreset ? Icons.support_agent : Icons.person_outline,
-                color: contact.isPreset
-                    ? colors.onErrorContainer
-                    : colors.onPrimaryContainer,
+                contact.isPreset ? Icons.support_agent_rounded : Icons.person_rounded,
+                color: contact.isPreset ? colors.secondary : colors.primary,
               ),
             ),
             const SizedBox(width: 12),
@@ -62,8 +58,8 @@ class EmergencyContactCard extends StatelessWidget {
                         const SizedBox(width: 6),
                         StatusBadge(
                           label: 'Helpline',
-                          foregroundColor: colors.error,
-                          backgroundColor: colors.errorContainer,
+                          foregroundColor: colors.secondary,
+                          backgroundColor: colors.primaryContainer,
                         ),
                       ],
                     ],

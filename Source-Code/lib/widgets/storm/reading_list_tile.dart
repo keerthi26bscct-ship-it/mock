@@ -32,13 +32,13 @@ class ReadingListTile extends StatelessWidget {
         child: Row(
           children: [
             Container(
-              width: 44,
-              height: 44,
+              width: 46,
+              height: 46,
               decoration: BoxDecoration(
                 color: bg,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(15),
               ),
-              child: Icon(Icons.bolt, color: fg),
+              child: Icon(Icons.thunderstorm_rounded, color: fg, size: 22),
             ),
             const SizedBox(width: 12),
             Expanded(

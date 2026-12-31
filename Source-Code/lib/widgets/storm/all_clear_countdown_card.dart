@@ -52,8 +52,15 @@ class AllClearCountdownCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(Icons.shield_outlined, color: badgeFg),
-                const SizedBox(width: 8),
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: badgeBg,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(Icons.cloud_sync_rounded, color: badgeFg, size: 18),
+                ),
+                const SizedBox(width: 10),
                 Expanded(
                   child: Text(
                     '30-30 All-Clear Timer',
@@ -97,9 +104,9 @@ class AllClearCountdownCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(999),
               child: LinearProgressIndicator(
                 value: isIdle ? 0.0 : progress.clamp(0.0, 1.0),
-                minHeight: 8,
-                color: isComplete ? palette.safe : colors.primary,
-                backgroundColor: colors.surfaceContainerHighest,
+                minHeight: 10,
+                color: isComplete ? palette.safe : colors.secondary,
+                backgroundColor: colors.primaryContainer,
               ),
             ),
             const SizedBox(height: 14),

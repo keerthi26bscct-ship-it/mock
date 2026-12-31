@@ -12,7 +12,7 @@ abstract final class StormSafetyData {
       title: 'Indoor Shelter Basics',
       subtitle: 'Stay away from wiring, plumbing, and windows',
       category: SafetyCategory.indoors,
-      icon: Icons.home_outlined,
+      icon: Icons.thunderstorm_rounded,
       priorityLabel: 'Essential',
       summary:
           'A sturdy, fully enclosed building with electrical wiring and plumbing offers the strongest protection against lightning because current travels through grounded frames instead of people.',
@@ -35,7 +35,7 @@ abstract final class StormSafetyData {
       title: 'Caught Outdoors Without Shelter',
       subtitle: 'Last-resort actions when no building is reachable',
       category: SafetyCategory.outdoors,
-      icon: Icons.forest_outlined,
+      icon: Icons.air_rounded,
       priorityLabel: 'Urgent',
       summary:
           'No outdoor place is truly safe during a thunderstorm. Always move toward a sturdy enclosed building or hard-top metal vehicle first. Use these steps only if trapped.',
@@ -58,7 +58,7 @@ abstract final class StormSafetyData {
       title: 'Driving & Vehicle Shelter',
       subtitle: 'Using a hard-top metal vehicle safely',
       category: SafetyCategory.vehicle,
-      icon: Icons.directions_car_outlined,
+      icon: Icons.directions_car_rounded,
       priorityLabel: 'High',
       summary:
           'A hard-top metal vehicle with windows rolled up directs lightning around the exterior shell (a Faraday effect) into the ground. Convertibles, golf carts, and motorcycles offer no protection.',
@@ -77,11 +77,57 @@ abstract final class StormSafetyData {
       ],
     ),
     SafetyGuide(
+      id: 'school-safety',
+      title: 'Safety at School',
+      subtitle: 'Classrooms, playgrounds, sports fields & school buses',
+      category: SafetyCategory.school,
+      icon: Icons.school_rounded,
+      priorityLabel: 'Essential',
+      summary:
+          'Schools with fully enclosed buildings offer strong shelter when everyone moves inside promptly. Teachers and students should stop outdoor play as soon as thunder is heard.',
+      doList: [
+        'Move students immediately from playgrounds, sports fields, and courtyards into the main enclosed building.',
+        'Keep everyone inside classrooms away from windows, skylights, and glass doors.',
+        'Pause recess, PE classes, and outdoor assemblies until 30 minutes after the final thunder.',
+        'Stay inside parked school buses (hard-top metal) with windows closed if caught during pickup.',
+        'Follow staff announcements calmly and keep hallways clear for safe dismissal.',
+      ],
+      dontList: [
+        'Do not shelter under metal bleachers, dugouts, covered walkways, or sports tents.',
+        'Do not dismiss students on foot or bicycles during active lightning overhead.',
+        'Avoid touching metal window frames, water fountains, or plugged-in lab computers.',
+        'Do not resume outdoor matches until the full 30-minute all-clear timer expires.',
+      ],
+    ),
+    SafetyGuide(
+      id: 'water-safety',
+      title: 'Safety Near Water',
+      subtitle: 'Beaches, lakes, rivers, pools, docks & boats',
+      category: SafetyCategory.water,
+      icon: Icons.water_rounded,
+      priorityLabel: 'Critical',
+      summary:
+          'Water conducts electricity rapidly and open shorelines make people the tallest target around. Exit both outdoor and indoor pools at the very first rumble of thunder.',
+      doList: [
+        'Leave beaches, lakes, rivers, pools, and boats immediately when thunder sounds or clouds darken.',
+        'Move completely off wet sand, docks, piers, and wooden boardwalks toward a sturdy closed building.',
+        'Exit indoor swimming pools too — lightning can travel through connected water pipes and drains.',
+        'Head straight to shore and dock safely if boating; if trapped on open water, stay low in the cabin.',
+        'Wait at least 30 minutes after the last thunder before returning to swim or boat.',
+      ],
+      dontList: [
+        'Never stay in a pool, river, or sea just because it is not raining directly over you.',
+        'Never hold fishing rods, metal paddles, umbrellas, or wet ropes during a storm.',
+        'Do not shelter in open beach huts, gazebos, lifeguard stands, or under coastal trees.',
+        'Avoid showering or rinsing off at outdoor beach showers until the storm has fully cleared.',
+      ],
+    ),
+    SafetyGuide(
       id: 'first-aid',
       title: 'Lightning Strike First Aid',
       subtitle: 'Immediate life-saving steps for a victim',
       category: SafetyCategory.firstAid,
-      icon: Icons.medical_services_outlined,
+      icon: Icons.medical_services_rounded,
       priorityLabel: 'Critical',
       summary:
           'Lightning victims do NOT carry an electrical charge and are completely safe to touch immediately. Most fatalities occur from sudden cardiac arrest, so fast CPR saves lives.',
@@ -103,7 +149,7 @@ abstract final class StormSafetyData {
       title: 'Blackouts & Downed Lines',
       subtitle: 'Protecting your family when the grid goes down',
       category: SafetyCategory.indoors,
-      icon: Icons.power_off_outlined,
+      icon: Icons.flash_off_rounded,
       priorityLabel: 'High',
       summary:
           'Thunderstorms frequently cause power surges and downed electrical cables. Treat every fallen wire as live and lethal even if it is not sparking.',
@@ -125,7 +171,7 @@ abstract final class StormSafetyData {
       title: 'Lightning Myths vs. Facts',
       subtitle: 'Separate proven science from dangerous myths',
       category: SafetyCategory.myths,
-      icon: Icons.psychology_outlined,
+      icon: Icons.cloud_sync_rounded,
       priorityLabel: 'Learn',
       summary:
           'Misunderstandings about lightning lead to preventable injuries every year. Review the core scientific facts below and share them with family members.',
@@ -145,28 +191,84 @@ abstract final class StormSafetyData {
   ];
 
   static const List<ChecklistItem> defaultChecklist = [
+    // Pre-Storm Checklist (core preparation tasks)
     ChecklistItem(
-      id: 'kit-flashlight',
-      title: 'LED flashlight & spare batteries',
-      subtitle: 'Safer than candles during storm blackouts',
-      category: ChecklistCategory.emergencyKit,
+      id: 'prep-charge-phones',
+      title: 'Charge phones & power banks',
+      subtitle: 'Top up batteries above 80% before power cuts occur',
+      category: ChecklistCategory.homePrep,
     ),
     ChecklistItem(
-      id: 'kit-powerbank',
-      title: 'Charged power bank & phone cables',
-      subtitle: 'Keep mobile battery above 80% before storms',
-      category: ChecklistCategory.emergencyKit,
+      id: 'prep-torch',
+      title: 'Prepare a torch & spare batteries',
+      subtitle: 'Keep an LED flashlight ready instead of candles',
+      category: ChecklistCategory.homePrep,
     ),
+    ChecklistItem(
+      id: 'prep-supplies',
+      title: 'Check emergency supplies',
+      subtitle: 'Confirm drinking water, first-aid kit, meds & dry snacks',
+      category: ChecklistCategory.homePrep,
+    ),
+    ChecklistItem(
+      id: 'prep-secure',
+      title: 'Secure loose outdoor objects',
+      subtitle: 'Bring in chairs, planters, tools & lightweight decor',
+      category: ChecklistCategory.homePrep,
+    ),
+    ChecklistItem(
+      id: 'prep-alerts',
+      title: 'Monitor official weather alerts',
+      subtitle: 'Track local meteorological warnings & radio updates',
+      category: ChecklistCategory.homePrep,
+    ),
+    ChecklistItem(
+      id: 'prep-unplug',
+      title: 'Unplug sensitive electronics & routers',
+      subtitle: 'Reduces surge damage from nearby lightning strikes',
+      category: ChecklistCategory.homePrep,
+    ),
+    ChecklistItem(
+      id: 'prep-windows',
+      title: 'Close & lock windows, doors and vents',
+      subtitle: 'Stops rain intrusion and wind-blown glass risk',
+      category: ChecklistCategory.homePrep,
+    ),
+    // Emergency Kit
     ChecklistItem(
       id: 'kit-water',
       title: 'Drinking water (3L per person/day)',
-      subtitle: 'At least a 24–72 hour offline supply',
+      subtitle: 'At least a 24–72 hour sealed supply',
+      category: ChecklistCategory.emergencyKit,
+    ),
+    ChecklistItem(
+      id: 'kit-torch',
+      title: 'Torch (LED flashlight)',
+      subtitle: 'Bright waterproof flashlight for blackouts',
+      category: ChecklistCategory.emergencyKit,
+    ),
+    ChecklistItem(
+      id: 'kit-batteries',
+      title: 'Spare batteries',
+      subtitle: 'Extra AA/AAA cells sealed in a dry pouch',
       category: ChecklistCategory.emergencyKit,
     ),
     ChecklistItem(
       id: 'kit-firstaid',
-      title: 'Compact first-aid kit & essential meds',
-      subtitle: 'Bandages, antiseptic wipes, and prescriptions',
+      title: 'First-aid supplies',
+      subtitle: 'Bandages, gauze, antiseptic wipes & tape',
+      category: ChecklistCategory.emergencyKit,
+    ),
+    ChecklistItem(
+      id: 'kit-medicines',
+      title: 'Essential medicines',
+      subtitle: 'Prescriptions, inhalers & pain relievers',
+      category: ChecklistCategory.emergencyKit,
+    ),
+    ChecklistItem(
+      id: 'kit-powerbank',
+      title: 'Power banks & charging cables',
+      subtitle: 'Fully charged backup power for mobile phones',
       category: ChecklistCategory.emergencyKit,
     ),
     ChecklistItem(
@@ -181,30 +283,7 @@ abstract final class StormSafetyData {
       subtitle: 'Signaling and warmth if stranded',
       category: ChecklistCategory.emergencyKit,
     ),
-    ChecklistItem(
-      id: 'prep-unplug',
-      title: 'Unplug sensitive electronics & routers',
-      subtitle: 'Reduces surge damage from nearby strikes',
-      category: ChecklistCategory.homePrep,
-    ),
-    ChecklistItem(
-      id: 'prep-secure',
-      title: 'Secure loose outdoor furniture & tools',
-      subtitle: 'Prevents wind-blown debris damage',
-      category: ChecklistCategory.homePrep,
-    ),
-    ChecklistItem(
-      id: 'prep-windows',
-      title: 'Lock windows, doors, and roof vents',
-      subtitle: 'Stops rain intrusion and flying glass',
-      category: ChecklistCategory.homePrep,
-    ),
-    ChecklistItem(
-      id: 'prep-drains',
-      title: 'Clear balconies and roof drain grates',
-      subtitle: 'Helps prevent sudden waterlogging',
-      category: ChecklistCategory.homePrep,
-    ),
+    // During Storm
     ChecklistItem(
       id: 'during-indoors',
       title: 'Confirm everyone & pets are indoors',
@@ -223,6 +302,7 @@ abstract final class StormSafetyData {
       subtitle: 'Wait a full 30 minutes before going outside',
       category: ChecklistCategory.duringStorm,
     ),
+    // After Storm
     ChecklistItem(
       id: 'after-lines',
       title: 'Check for downed lines & broken trees',

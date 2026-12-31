@@ -13,6 +13,7 @@ class StormController extends ChangeNotifier {
   StormController({
     LocalStorageService? storage,
     StormCalculatorService calculator = const StormCalculatorService(),
+    this.onAllClearFinished,
   })  : _storage = storage,
         _calculator = calculator {
     _load();
@@ -20,6 +21,7 @@ class StormController extends ChangeNotifier {
 
   final LocalStorageService? _storage;
   final StormCalculatorService _calculator;
+  final VoidCallback? onAllClearFinished;
 
   List<LightningReading> _readings = [];
   DistanceUnit _distanceUnit = DistanceUnit.kilometers;
@@ -243,6 +245,7 @@ class StormController extends ChangeNotifier {
         _allClearEndTime = null;
         _allClearTimer?.cancel();
         _allClearTimer = null;
+        onAllClearFinished?.call();
         notifyListeners();
         unawaited(_persistAllClear());
       } else {

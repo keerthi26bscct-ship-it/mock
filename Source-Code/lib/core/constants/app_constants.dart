@@ -24,6 +24,18 @@ abstract final class AppConstants {
   static const String keyAllClearEndMs = 'stormsafe_all_clear_end_ms_v1';
   static const String keyAllClearPausedRemaining = 'stormsafe_all_clear_paused_sec_v1';
   static const String keyAllClearRunning = 'stormsafe_all_clear_running_v1';
+  static const String keyOnboardingCompleted = 'stormsafe_onboarding_done_v1';
+  static const String keySelectedLocation = 'stormsafe_selected_location_v1';
+  static const String keyNotificationsEnabled = 'stormsafe_notifications_enabled_v1';
+  static const String keySafetyRemindersEnabled = 'stormsafe_safety_reminders_v1';
+  static const String keyChecklistRemindersEnabled = 'stormsafe_checklist_reminders_v1';
+  static const String keyReminderIntervalMinutes = 'stormsafe_reminder_interval_min_v1';
+  static const String keyOfflineVault = 'stormsafe_offline_vault_v1';
+  static const String keyLastWeatherCache = 'stormsafe_last_weather_cache_v1';
+  static const String keyAppLanguage = 'stormsafe_language_v1';
+  static const String keyLargeText = 'stormsafe_large_text_v1';
+  static const String keyHighContrast = 'stormsafe_high_contrast_v1';
+  static const String keyReduceMotion = 'stormsafe_reduce_motion_v1';
 
   // Golden safety rule text
   static const String goldenRule =
